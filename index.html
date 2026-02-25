@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KrishiSetu - Smart Farmer Vendor Platform connecting agriculture with technology">
+    <title>KrishiSetu — Smart Agriculture Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-brand-icon">🌾</div>
+            <span class="nav-brand-text">KrishiSetu</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active" data-i18n="home">Home</a></li>
+            <li><a href="auth.html?role=farmer" data-i18n="farmerLogin">Farmer Login</a></li>
+            <li><a href="auth.html?role=vendor" data-i18n="vendorLogin">Vendor Login</a></li>
+            <li><a href="#about" data-i18n="about">About</a></li>
+            <li><a href="#contact" data-i18n="contact">Contact Us</a></li>
+            <li><a href="chatbot.html" data-i18n="aiAgent">AI Agent</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="location-badge" onclick="detectLocation()">
+                <span class="loc-icon">📍</span>
+                <span id="locationText">Detect Location</span>
+            </div>
+            <select class="lang-select" onchange="setLang(this.value)">
+                <option value="en">🇬🇧 English</option>
+                <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="ta">🇮🇳 தமிழ்</option>
+                <option value="te">🇮🇳 తెలుగు</option>
+                <option value="ml">🇮🇳 മലയാളം</option>
+            </select>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-badge" data-i18n="heroBadge">🌱 India's #1 Agri-Tech Platform</div>
+        <h1 class="hero-title">
+            <span data-i18n="heroTitle1">Smart Agriculture</span><br>
+            <span class="gradient-text" data-i18n="heroTitle2">Platform</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Connecting farmers directly with vendors for fair trade. Post
+            harvests, find buyers, track prices — all in one place.</p>
+        <div class="hero-actions">
+            <a href="auth.html?role=farmer" class="btn btn-primary btn-lg" data-i18n="joinFarmer">Join as Farmer</a>
+            <a href="auth.html?role=vendor" class="btn btn-secondary btn-lg" data-i18n="joinVendor">Join as Vendor</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">12,500+</div>
+                <div class="hero-stat-label" data-i18n="statFarmers">Farmers</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">8,200+</div>
+                <div class="hero-stat-label" data-i18n="statVendors">Vendors</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">45,000+</div>
+                <div class="hero-stat-label" data-i18n="statCrops">Crops Listed</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">1,20,000+</div>
+                <div class="hero-stat-label" data-i18n="statOrders">Orders</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="featuresTitle">Why Choose KrishiSetu?</h2>
+            <p class="section-subtitle" data-i18n="featuresSubtitle">Everything you need to grow and trade smarter</p>
+        </div>
+        <div class="features-grid">
+            <div class="card feature-card">
+                <div class="feature-icon green">🤝</div>
+                <h3 class="feature-title" data-i18n="feat1Title">Direct Trade</h3>
+                <p class="feature-desc" data-i18n="feat1Desc">Connect directly with buyers/sellers, eliminating
+                    middlemen for better prices.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon blue">📊</div>
+                <h3 class="feature-title" data-i18n="feat2Title">Live Prices</h3>
+                <p class="feature-desc" data-i18n="feat2Desc">Real-time market prices with trend analysis and percentage
+                    changes.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon purple">🤖</div>
+                <h3 class="feature-title" data-i18n="feat3Title">Smart AI Bot</h3>
+                <p class="feature-desc" data-i18n="feat3Desc">AI-powered assistant for crop advice, data collection and
+                    Kannada voice calls.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon orange">📦</div>
+                <h3 class="feature-title" data-i18n="feat4Title">Order Tracking</h3>
+                <p class="feature-desc" data-i18n="feat4Desc">Track orders in real-time from placement to delivery with
+                    SMS notifications.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="about">About</h2>
+            <p class="section-subtitle">KrishiSetu bridges the gap between farmers and vendors across India</p>
+        </div>
+        <div class="features-grid" style="max-width:900px">
+            <div class="card" style="text-align:left">
+                <h3 style="font-family:'Outfit';font-size:20px;font-weight:700;margin-bottom:12px">🎯 Our Mission</h3>
+                <p style="color:var(--text-secondary);font-size:14px;line-height:1.7">To eliminate middlemen and empower
+                    farmers with technology — enabling them to get fair prices for their produce through direct trade,
+                    AI-powered insights, and real-time market data.</p>
+            </div>
+            <div class="card" style="text-align:left">
+                <h3 style="font-family:'Outfit';font-size:20px;font-weight:700;margin-bottom:12px">🚀 Our Vision</h3>
+                <p style="color:var(--text-secondary);font-size:14px;line-height:1.7">A future where every farmer has
+                    access to technology, fair pricing, and a direct connection to the market — where agricultural trade
+                    is transparent, efficient, and beneficial for all.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="contact">Contact Us</h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+        </div>
+        <div style="max-width:500px;margin:0 auto">
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="fullName">Full Name</label>
+                    <input type="text" class="form-input" data-i18n="fullName">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="email">Email</label>
+                    <input type="email" class="form-input" data-i18n="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-textarea" placeholder="Your message..." rows="4"></textarea>
+                </div>
+                <button class="btn btn-primary w-full" onclick="showToast('Message sent successfully!','success')"
+                    data-i18n="submit">Submit</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="nav-brand-text">🌾 KrishiSetu</span>
+                <p class="footer-desc" data-i18n="footerDesc">Connecting farmers and vendors directly for fair,
+                    transparent agricultural trade.</p>
+            </div>
+            <div>
+                <h4 class="footer-title" data-i18n="quickLinks">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="home">Home</a></li>
+                    <li><a href="#about" data-i18n="about">About</a></li>
+                    <li><a href="#contact" data-i18n="contact">Contact Us</a></li>
+                    <li><a href="chatbot.html" data-i18n="aiAgent">AI Agent</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title" data-i18n="support">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="helpCenter">Help Center</a></li>
+                    <li><a href="#" data-i18n="faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title" data-i18n="legal">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="terms">Terms</a></li>
+                    <li><a href="#" data-i18n="privacy">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" data-i18n="footerCopy">© 2026 KrishiSetu. All rights reserved.</div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

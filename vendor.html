@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSetu — Vendor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-brand-icon">🌾</div><span class="nav-brand-text">KrishiSetu</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="home">Home</a></li>
+            <li><a href="chatbot.html" data-i18n="aiAgent">AI Agent</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="btn btn-sm btn-secondary" onclick="toggleNotifications()">🔔 <span
+                    style="background:var(--accent-red);color:white;padding:1px 6px;border-radius:10px;font-size:11px">5</span></button>
+            <select class="lang-select" onchange="setLang(this.value)">
+                <option value="en">🇬🇧 English</option>
+                <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="ta">🇮🇳 தமிழ்</option>
+                <option value="te">🇮🇳 తెలుగు</option>
+                <option value="ml">🇮🇳 മലയാളം</option>
+            </select>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- NOTIFICATION PANEL -->
+    <div id="notifPanel" class="hidden" style="position:fixed;top:80px;right:24px;z-index:1500;width:320px">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title" data-i18n="notifications">Notifications</h3>
+            </div>
+            <div class="order-item">
+                <div class="order-info">
+                    <div class="order-avatar">✅</div>
+                    <div class="order-details">
+                        <h4>Order #1024 accepted by Farmer</h4>
+                        <p>5 mins ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-item">
+                <div class="order-info">
+                    <div class="order-avatar">📉</div>
+                    <div class="order-details">
+                        <h4>Onion price dropped by 3.1%</h4>
+                        <p>30 mins ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-item">
+                <div class="order-info">
+                    <div class="order-avatar">🚚</div>
+                    <div class="order-details">
+                        <h4>Delivery arriving in 2 hours</h4>
+                        <p>1 hour ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-item">
+                <div class="order-info">
+                    <div class="order-avatar">🌾</div>
+                    <div class="order-details">
+                        <h4>New harvest: Fresh tomatoes</h4>
+                        <p>2 hours ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-item">
+                <div class="order-info">
+                    <div class="order-avatar">👨‍🌾</div>
+                    <div class="order-details">
+                        <h4>Farmer Ramesh posted new crops</h4>
+                        <p>3 hours ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="profile-header" style="flex-direction:column;gap:12px;text-align:center;margin-bottom:20px">
+                <div class="profile-avatar"
+                    style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple))">🏪</div>
+                <div>
+                    <h3 style="font-family:'Outfit';font-weight:700;font-size:16px">Suresh Traders <span
+                            style="color:var(--accent-blue);font-size:14px" title="Verified">✓</span></h3>
+                    <p style="font-size:12px;color:var(--text-muted)">📍 Bengaluru, Karnataka</p>
+                </div>
+            </div>
+            <p class="sidebar-section-title">Menu</p>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" onclick="showSection('vOverview')"><span class="nav-icon">📊</span> <span
+                            data-i18n="vendorDash">Dashboard</span></a></li>
+                <li><a href="#" onclick="showSection('vSearchSection')"><span class="nav-icon">🔍</span> <span
+                            data-i18n="searchCrops">Search Crops</span></a></li>
+                <li><a href="#" onclick="showSection('vCropsSection')"><span class="nav-icon">🌾</span> <span
+                            data-i18n="availableCrops">Browse Crops</span></a></li>
+                <li><a href="#" onclick="showSection('vAskSection')"><span class="nav-icon">📢</span> <span
+                            data-i18n="askForGoods">Ask for Goods</span></a></li>
+                <li><a href="#" onclick="showSection('vOrdersSection')"><span class="nav-icon">📦</span> <span
+                            data-i18n="trackOrder">Orders</span></a></li>
+                <li><a href="#" onclick="showSection('vPricesSection')"><span class="nav-icon">💰</span> <span
+                            data-i18n="currentPrices">Market Prices</span></a></li>
+                <li><a href="#" onclick="showSection('vShopsSection')"><span class="nav-icon">🏪</span> <span
+                            data-i18n="myShops">My Shops</span></a></li>
+            </ul>
+            <p class="sidebar-section-title">Social</p>
+            <ul class="sidebar-nav">
+                <li><a href="#" onclick="showSection('vProfileSection')"><span class="nav-icon">👤</span> <span
+                            data-i18n="profile">Profile</span></a></li>
+                <li><a href="#" onclick="showSection('vChatSection')"><span class="nav-icon">💬</span> <span
+                            data-i18n="chat">Chat</span></a></li>
+                <li><a href="#" onclick="showSection('vSettingsSection')"><span class="nav-icon">⚙️</span> <span
+                            data-i18n="settings">Settings</span></a></li>
+                <li><a href="index.html"><span class="nav-icon">🚪</span> <span data-i18n="logout">Logout</span></a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- OVERVIEW -->
+            <div id="vOverview" class="dashboard-section">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="vendorDash">Vendor Dashboard</h1>
+                        <p class="dash-subtitle">Welcome back, Suresh! 👋</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-sm" onclick="showSection('vSearchSection')"
+                            data-i18n="searchCrops">Search Crops</button>
+                        <button class="btn btn-blue btn-sm" onclick="aiAgentCall()" data-i18n="callInKannada">📞 Call in
+                            Kannada</button>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="card stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-value">32</div>
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-change up">▲ +8</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">🏪</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label" data-i18n="myShops">My Shops</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">85</div>
+                        <div class="stat-label" data-i18n="following">Following</div>
+                        <div class="stat-change up">▲ +5</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">₹2.8L</div>
+                        <div class="stat-label">Purchases</div>
+                        <div class="stat-change up">▲ +22%</div>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title" data-i18n="currentPrices">Market Prices</h3><span
+                                class="card-badge badge-green">Live</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <tr>
+                                    <th>Crop</th>
+                                    <th>Price</th>
+                                    <th>Change</th>
+                                </tr>
+                                <tr>
+                                    <td>🍅 Tomato</td>
+                                    <td>₹24/kg</td>
+                                    <td><span class="price-up">▲ +8.2%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🧅 Onion</td>
+                                    <td>₹18/kg</td>
+                                    <td><span class="price-down">▼ -3.1%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🥔 Potato</td>
+                                    <td>₹22/kg</td>
+                                    <td><span class="price-up">▲ +5.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🌶️ Chilli</td>
+                                    <td>₹45/kg</td>
+                                    <td><span class="price-up">▲ +12.3%</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title" data-i18n="trackOrder">Recent Orders</h3>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">RK</div>
+                                <div class="order-details">
+                                    <h4>Ramesh K. — 100kg Tomato</h4>
+                                    <p>₹2,400 · Ordered 2h ago</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-orange">In Transit</span></div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">AH</div>
+                                <div class="order-details">
+                                    <h4>Anil H. — 50kg Chilli</h4>
+                                    <p>₹2,250 · Ordered 1d ago</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-green">Delivered</span></div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">GP</div>
+                                <div class="order-details">
+                                    <h4>Gopi P. — 200kg Potato</h4>
+                                    <p>₹4,400 · Ordered 3d ago</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-green">Completed ✓</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h3 class="card-title" data-i18n="recommendations">Location Recommendations</h3>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+                        <div class="recommendation-card"><span class="rec-icon">🍅</span>
+                            <div class="rec-info">
+                                <h4>Best Tomato Prices</h4>
+                                <p>Kolar, Chikkaballapura</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-card"><span class="rec-icon">🧅</span>
+                            <div class="rec-info">
+                                <h4>Bulk Onion Available</h4>
+                                <p>Dharwad, Gadag</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-card"><span class="rec-icon">🌸</span>
+                            <div class="rec-info">
+                                <h4>Fresh Flowers</h4>
+                                <p>Bengaluru, Mysuru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH CROPS -->
+            <div id="vSearchSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="searchCrops">Search Crops</h1>
+                    </div>
+                </div>
+                <div class="card" style="max-width:700px">
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label"
+                                data-i18n="locationLabel">Location</label><input type="text" class="form-input"
+                                placeholder="e.g. Bengaluru"></div>
+                        <div class="form-group"><label class="form-label" data-i18n="category">Category</label>
+                            <select class="form-select">
+                                <option data-i18n="vegetables">All</option>
+                                <option data-i18n="vegetables">Vegetables</option>
+                                <option data-i18n="fruits">Fruits</option>
+                                <option data-i18n="flowers">Flowers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label" data-i18n="maxPrice">Max Price
+                                (₹/kg)</label><input type="number" class="form-input" placeholder="50"></div>
+                        <div class="form-group"><label class="form-label" data-i18n="minQty">Min Quantity
+                                (kg)</label><input type="number" class="form-input" placeholder="50"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Showing results...','info')"
+                        data-i18n="search">🔍 Search</button>
+                </div>
+                <div class="mt-24 crop-grid">
+                    <div class="crop-card">
+                        <div class="crop-emoji">🍅</div>
+                        <div class="crop-name">Tomato <span style="color:var(--accent-blue);font-size:12px">✓</span>
+                        </div>
+                        <div class="crop-price">₹24/kg · 500kg avail.</div>
+                        <div class="crop-location">📍 Bengaluru — by Ramesh K.</div><span class="price-up"
+                            style="font-size:12px">▲ +8.2%</span>
+                        <p style="font-size:12px;color:var(--text-muted);margin-top:4px">Grade A organic tomatoes, firm
+                            & fresh</p>
+                        <div class="btn-group mt-8"><button class="btn btn-sm btn-primary"
+                                onclick="showToast('Order placed!','success')"
+                                data-i18n="placeOrder">Order</button><button class="btn btn-sm btn-blue"
+                                onclick="showToast('Calling farmer...','info')" data-i18n="callFarmer">📞 Call</button>
+                        </div>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🧅</div>
+                        <div class="crop-name">Onion <span style="color:var(--accent-blue);font-size:12px">✓</span>
+                        </div>
+                        <div class="crop-price">₹18/kg · 300kg avail.</div>
+                        <div class="crop-location">📍 Dharwad — by Anil H.</div><span class="price-down"
+                            style="font-size:12px">▼ -3.1%</span>
+                        <p style="font-size:12px;color:var(--text-muted);margin-top:4px">Red onions, medium size, fresh
+                            harvest</p>
+                        <div class="btn-group mt-8"><button class="btn btn-sm btn-primary"
+                                onclick="showToast('Order placed!','success')"
+                                data-i18n="placeOrder">Order</button><button class="btn btn-sm btn-blue"
+                                onclick="showToast('Calling farmer...','info')" data-i18n="callFarmer">📞 Call</button>
+                        </div>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🌸</div>
+                        <div class="crop-name">Jasmine</div>
+                        <div class="crop-price">₹120/kg · 50kg avail.</div>
+                        <div class="crop-location">📍 Mysuru — by Gopi P.</div><span class="price-up"
+                            style="font-size:12px">▲ +15.0%</span>
+                        <p style="font-size:12px;color:var(--text-muted);margin-top:4px">Fresh jasmine flowers for
+                            festivals</p>
+                        <div class="btn-group mt-8"><button class="btn btn-sm btn-primary"
+                                onclick="showToast('Order placed!','success')"
+                                data-i18n="placeOrder">Order</button><button class="btn btn-sm btn-blue"
+                                onclick="showToast('Calling farmer...','info')" data-i18n="callFarmer">📞 Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BROWSE CROPS -->
+            <div id="vCropsSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="availableCrops">Available Crops</h1>
+                    </div>
+                </div>
+                <div class="category-tabs">
+                    <button class="category-tab active">All</button>
+                    <button class="category-tab" data-i18n="vegetables">Vegetables</button>
+                    <button class="category-tab" data-i18n="fruits">Fruits</button>
+                    <button class="category-tab" data-i18n="flowers">Flowers</button>
+                </div>
+                <div class="crop-grid">
+                    <div class="crop-card">
+                        <div class="crop-emoji">🍅</div>
+                        <div class="crop-name">Tomato</div>
+                        <div class="crop-price">₹24/kg</div>
+                        <div class="crop-location">📍 Bengaluru</div><span class="price-up" style="font-size:12px">▲
+                            +8.2%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🧅</div>
+                        <div class="crop-name">Onion</div>
+                        <div class="crop-price">₹18/kg</div>
+                        <div class="crop-location">📍 Dharwad</div><span class="price-down" style="font-size:12px">▼
+                            -3.1%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🥔</div>
+                        <div class="crop-name">Potato</div>
+                        <div class="crop-price">₹22/kg</div>
+                        <div class="crop-location">📍 Mysuru</div><span class="price-up" style="font-size:12px">▲
+                            +5.5%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🌶️</div>
+                        <div class="crop-name">Chilli</div>
+                        <div class="crop-price">₹45/kg</div>
+                        <div class="crop-location">📍 Hubli</div><span class="price-up" style="font-size:12px">▲
+                            +12.3%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🍌</div>
+                        <div class="crop-name">Banana</div>
+                        <div class="crop-price">₹35/kg</div>
+                        <div class="crop-location">📍 Tumkur</div><span class="price-up" style="font-size:12px">▲
+                            +2.4%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🥭</div>
+                        <div class="crop-name">Mango</div>
+                        <div class="crop-price">₹60/kg</div>
+                        <div class="crop-location">📍 Ramanagara</div><span class="price-down" style="font-size:12px">▼
+                            -4.2%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🌸</div>
+                        <div class="crop-name">Jasmine</div>
+                        <div class="crop-price">₹120/kg</div>
+                        <div class="crop-location">📍 Bengaluru</div><span class="price-up" style="font-size:12px">▲
+                            +15.0%</span>
+                    </div>
+                    <div class="crop-card">
+                        <div class="crop-emoji">🌻</div>
+                        <div class="crop-name">Sunflower</div>
+                        <div class="crop-price">₹80/kg</div>
+                        <div class="crop-location">📍 Belgaum</div><span class="price-up" style="font-size:12px">▲
+                            +6.7%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASK FOR GOODS -->
+            <div id="vAskSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="askForGoods">Ask for Goods</h1>
+                        <p class="dash-subtitle">Post a requirement and farmers will respond</p>
+                    </div>
+                </div>
+                <div class="card" style="max-width:600px">
+                    <div class="form-group"><label class="form-label">What do you need?</label><input type="text"
+                            class="form-input" placeholder="e.g. Fresh tomatoes, Grade A"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label" data-i18n="quantity">Quantity
+                                (kg)</label><input type="number" class="form-input" placeholder="200"></div>
+                        <div class="form-group"><label class="form-label" data-i18n="maxPrice">Budget
+                                (₹/kg)</label><input type="number" class="form-input" placeholder="25"></div>
+                    </div>
+                    <div class="form-group"><label class="form-label" data-i18n="locationLabel">Delivery
+                            Location</label><input type="text" class="form-input" placeholder="Your shop address"></div>
+                    <div class="form-group"><label class="form-label">Additional Notes</label><textarea
+                            class="form-textarea"
+                            placeholder="Describe quality preferences, delivery timeline..."></textarea></div>
+                    <button class="btn btn-primary"
+                        onclick="showToast('Request posted! Farmers will respond soon.','success')"
+                        data-i18n="submit">Post Request</button>
+                </div>
+            </div>
+
+            <!-- ORDERS & TRACKING -->
+            <div id="vOrdersSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="trackOrder">Order Tracking</h1>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Order #1024 — Tomato 100kg</h3><span
+                                class="card-badge badge-orange">In Transit</span>
+                        </div>
+                        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">From: Ramesh K. · ₹2,400
+                        </p>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">Order Placed</div>
+                                <div class="timeline-time">Feb 25, 10:00 AM</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">Farmer Accepted</div>
+                                <div class="timeline-time">Feb 25, 10:15 AM</div>
+                            </div>
+                            <div class="timeline-item current">
+                                <div class="timeline-title">In Transit</div>
+                                <div class="timeline-time">Feb 25, 11:30 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Delivered</div>
+                                <div class="timeline-time">Expected by 2:00 PM</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-16" onclick="changeStatus(this,'Completed')">Mark as
+                            Received</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title" data-i18n="orderHistory">Order History</h3>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">RK</div>
+                                <div class="order-details">
+                                    <h4>100kg Tomato — Ramesh K.</h4>
+                                    <p>₹2,400 · Feb 25</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-orange">In Transit</span></div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">AH</div>
+                                <div class="order-details">
+                                    <h4>50kg Chilli — Anil H.</h4>
+                                    <p>₹2,250 · Feb 24</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-green">Delivered</span></div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-avatar"
+                                    style="background:linear-gradient(135deg,var(--accent-green),#059669)">GP</div>
+                                <div class="order-details">
+                                    <h4>200kg Potato — Gopi P.</h4>
+                                    <p>₹4,400 · Feb 22</p>
+                                </div>
+                            </div>
+                            <div class="order-actions"><span class="card-badge badge-green">Completed ✓</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARKET PRICES -->
+            <div id="vPricesSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="currentPrices">Market Prices</h1>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <tr>
+                                <th>Crop</th>
+                                <th>Price</th>
+                                <th>24h</th>
+                                <th>7d</th>
+                                <th>Trend</th>
+                            </tr>
+                            <tr>
+                                <td>🍅 Tomato</td>
+                                <td>₹24/kg</td>
+                                <td class="price-up">+8.2%</td>
+                                <td class="price-up">+12.5%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr>
+                                <td>🧅 Onion</td>
+                                <td>₹18/kg</td>
+                                <td class="price-down">-3.1%</td>
+                                <td class="price-down">-5.2%</td>
+                                <td>📉</td>
+                            </tr>
+                            <tr>
+                                <td>🥔 Potato</td>
+                                <td>₹22/kg</td>
+                                <td class="price-up">+5.5%</td>
+                                <td class="price-up">+3.1%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr>
+                                <td>🌶️ Chilli</td>
+                                <td>₹45/kg</td>
+                                <td class="price-up">+12.3%</td>
+                                <td class="price-up">+18.7%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr>
+                                <td>🥕 Carrot</td>
+                                <td>₹30/kg</td>
+                                <td class="price-down">-1.8%</td>
+                                <td class="price-up">+2.1%</td>
+                                <td>➡️</td>
+                            </tr>
+                            <tr>
+                                <td>🍌 Banana</td>
+                                <td>₹35/kg</td>
+                                <td class="price-up">+2.4%</td>
+                                <td class="price-up">+6.8%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr>
+                                <td>🌸 Jasmine</td>
+                                <td>₹120/kg</td>
+                                <td class="price-up">+15.0%</td>
+                                <td class="price-up">+22.4%</td>
+                                <td>📈</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY SHOPS -->
+            <div id="vShopsSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="myShops">My Shops</h1>
+                    </div><button class="btn btn-primary btn-sm"
+                        onclick="document.getElementById('addShopModal').classList.add('active')" data-i18n="addShop">+
+                        Add Shop</button>
+                </div>
+                <div class="content-grid three-col">
+                    <div class="card">
+                        <h3 style="font-family:'Outfit';font-weight:600;margin-bottom:8px">🏪 Suresh Fresh Mart</h3>
+                        <p style="font-size:13px;color:var(--text-muted)">📍 KR Market, Bengaluru</p>
+                        <p style="font-size:13px;color:var(--text-secondary);margin-top:8px">Vegetables & Fruits</p>
+                        <p style="margin-top:8px"><span class="card-badge badge-green">Active</span></p>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-family:'Outfit';font-weight:600;margin-bottom:8px">🏪 Suresh Wholesale</h3>
+                        <p style="font-size:13px;color:var(--text-muted)">📍 APMC Yard, Yeshwanthpur</p>
+                        <p style="font-size:13px;color:var(--text-secondary);margin-top:8px">Bulk Vegetables</p>
+                        <p style="margin-top:8px"><span class="card-badge badge-green">Active</span></p>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-family:'Outfit';font-weight:600;margin-bottom:8px">🏪 Flower Paradise</h3>
+                        <p style="font-size:13px;color:var(--text-muted)">📍 Gandhi Bazaar, Bengaluru</p>
+                        <p style="font-size:13px;color:var(--text-secondary);margin-top:8px">Flowers & Garlands</p>
+                        <p style="margin-top:8px"><span class="card-badge badge-blue">Seasonal</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div id="vProfileSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="profile">Profile</h1>
+                    </div>
+                </div>
+                <div class="card" style="max-width:600px">
+                    <div class="profile-header">
+                        <div class="profile-avatar"
+                            style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple))">🏪</div>
+                        <div class="profile-info">
+                            <h2>Suresh Traders <span style="color:var(--accent-blue)">✓</span></h2>
+                            <p>📍 Bengaluru · Vendor since 2020</p>
+                            <p style="margin-top:4px">85 <span data-i18n="following">Following</span> · 45 <span
+                                    data-i18n="followers">Followers</span></p>
+                        </div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Business Name</label><input type="text"
+                            class="form-input" value="Suresh Traders"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label" data-i18n="email">Email</label><input
+                                type="email" class="form-input" value="suresh@example.com"></div>
+                        <div class="form-group"><label class="form-label" data-i18n="phone">Phone</label><input
+                                type="tel" class="form-input" value="+91 87654 32109"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Profile updated!','success')"
+                        data-i18n="save">Save</button>
+                </div>
+            </div>
+
+            <!-- CHAT -->
+            <div id="vChatSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="chatWithFarmer">Chat with Farmer</h1>
+                    </div>
+                </div>
+                <div class="card" style="max-width:600px">
+                    <div style="min-height:300px;border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;overflow-y:auto"
+                        id="vendorChatBox">
+                        <div class="chat-message bot" style="max-width:100%;margin-bottom:12px">
+                            <div class="chat-avatar"
+                                style="background:linear-gradient(135deg,var(--accent-green),#059669)">👨‍🌾</div>
+                            <div class="chat-bubble"
+                                style="background:var(--bg-glass);border:1px solid var(--border-color)">Namaskara! Yes I
+                                have 500kg fresh tomatoes ready.</div>
+                        </div>
+                        <div class="chat-message user"
+                            style="max-width:100%;margin-bottom:12px;align-self:flex-end;flex-direction:row-reverse;display:flex;gap:14px">
+                            <div class="chat-avatar"
+                                style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple))">🏪
+                            </div>
+                            <div class="chat-bubble"
+                                style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2)">What's the
+                                best price for 100kg? I need delivery to KR Market.</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px"><input type="text" class="form-input"
+                            placeholder="Type a message..." id="vendorMsgInput" style="flex:1"><button
+                            class="btn btn-primary" onclick="sendVendorChat()" data-i18n="sendMessage">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="vSettingsSection" class="dashboard-section hidden">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title" data-i18n="settings">Settings</h1>
+                    </div>
+                </div>
+                <div class="card" style="max-width:500px">
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color)">
+                        <span data-i18n="smsNotif">SMS Notifications</span><label
+                            style="position:relative;width:44px;height:24px"><input type="checkbox" checked
+                                style="opacity:0;width:0;height:0"><span
+                                style="position:absolute;cursor:pointer;inset:0;background:var(--accent-green);border-radius:24px;transition:.3s"></span></label>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color)">
+                        <span data-i18n="pushNotif">Push Notifications</span><label
+                            style="position:relative;width:44px;height:24px"><input type="checkbox" checked
+                                style="opacity:0;width:0;height:0"><span
+                                style="position:absolute;cursor:pointer;inset:0;background:var(--accent-green);border-radius:24px;transition:.3s"></span></label>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0"><span
+                            data-i18n="language">Language</span>
+                        <select class="lang-select" onchange="setLang(this.value)" style="width:auto">
+                            <option value="en">English</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                            <option value="hi">हिन्दी</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="te">తెలుగు</option>
+                            <option value="ml">മലയാളം</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add Shop Modal -->
+    <div class="modal-overlay" id="addShopModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="addShop">Add Shop</h3><button class="modal-close"
+                    onclick="document.getElementById('addShopModal').classList.remove('active')">✕</button>
+            </div>
+            <div class="form-group"><label class="form-label">Shop Name</label><input type="text" class="form-input"
+                    placeholder="e.g. My Vegetable Store"></div>
+            <div class="form-group"><label class="form-label">Address</label><input type="text" class="form-input"
+                    placeholder="Full address"></div>
+            <div class="form-group"><label class="form-label">Type</label><select class="form-select">
+                    <option>Vegetables & Fruits</option>
+                    <option>Bulk Wholesale</option>
+                    <option>Flowers</option>
+                    <option>General</option>
+                </select></div>
+            <button class="btn btn-primary w-full"
+                onclick="showToast('Shop added!','success');document.getElementById('addShopModal').classList.remove('active')"
+                data-i18n="save">Save</button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function sendVendorChat() {
+            const input = document.getElementById('vendorMsgInput');
+            if (!input.value.trim()) return;
+            const box = document.getElementById('vendorChatBox');
+            box.innerHTML += `<div class="chat-message user" style="max-width:100%;margin-bottom:12px;align-self:flex-end;flex-direction:row-reverse;display:flex;gap:14px"><div class="chat-avatar" style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple))">🏪</div><div class="chat-bubble" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2)">${input.value}</div></div>`;
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>
